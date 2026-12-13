@@ -10,7 +10,7 @@
 #
 gap> START_TEST("corelg02.tst");
 
-# doc/manual.xml:468-483
+# doc/chapters.xml:450-465
 gap> gl3:= FullMatrixLieAlgebra( CF(4), 3 );;
 gap> L:= LieDerivedSubalgebra(gl3);;
 gap> N:= DiagonalMat([1,1,-1]);;
@@ -26,7 +26,7 @@ gap> L:= LieDerivedSubalgebra(gl3);;
 gap> NameRealForm(L);
 "sl(3,R)"
 
-# doc/manual.xml:493-512
+# doc/chapters.xml:475-494
 gap> gl3:= FullMatrixLieAlgebra( CF(4), 3 );;
 gap> L:= LieDerivedSubalgebra(gl3);;
 gap> N:= DiagonalMat([1,1,-1]);;
@@ -46,7 +46,7 @@ Basis( <Lie algebra of dimension 8 over GaussianRationals>,
   LieObject( [ [ 0, 0, 0 ], [ 0, 0, -E(4) ], [ 0, E(4), 0 ] ] ), 
   LieObject( [ [ 0, 0, 0 ], [ 0, 2*E(4), 0 ], [ 0, 0, -2*E(4) ] ] ) ] )
 
-# doc/manual.xml:529-542
+# doc/chapters.xml:511-524
 gap> L:= RealFormById( "A", 5, 3 );
 <Lie algebra of dimension 35 over SqrtField>
 gap> H := CartanSubalgebra(L);;
@@ -60,7 +60,7 @@ rec( CartanInv := function( v ) ... end,
   P := <vector space of dimension 0 over SqrtField> )
 gap> # We see that the semisimple subalgebra DK is compact. 
 
-# doc/manual.xml:566-587
+# doc/chapters.xml:548-569
 gap> RealFormsInformation( "A", 4 );
 
   There are 4 simple real forms with complexification A4
@@ -82,7 +82,7 @@ gap> RealFormsInformation( "E", 6 );
 gap> NumberRealForms("D",10);
 12
 
-# doc/manual.xml:620-627
+# doc/chapters.xml:602-609
 gap> RealFormById( "A", 4, 2 );
 <Lie algebra of dimension 24 over SqrtField>
 gap> RealFormById( "A", 4, 2, CF(4) );
@@ -90,7 +90,7 @@ gap> RealFormById( "A", 4, 2, CF(4) );
 gap> RealFormById( [ ["A", 4, 2], ["D", 5, 2] ], SqrtField);
 <Lie algebra of dimension 69 over SqrtField>
 
-# doc/manual.xml:639-646
+# doc/chapters.xml:621-628
 gap> L := RealFormById( [ ["A", 4, 2], ["D", 5, 2] ], SqrtField);;
 gap> IdRealForm( L );
 [ [ "A", 4, 2 ], [ "D", 5, 2 ] ]
@@ -98,7 +98,7 @@ gap> K := RealFormById("A",5,2);;
 gap> IdRealForm( K );
 [ "A", 5, 2 ]
 
-# doc/manual.xml:754-764
+# doc/chapters.xml:736-746
 gap> r:= MaximalReductiveSubalgebras("F",4,3,SqrtField);;
 gap> NameRealForm( r.liealg );
 "F4(-20)"
@@ -109,7 +109,7 @@ so(8,1)
 so(9)
 sl(2,R)+G2c
 
-# doc/manual.xml:781-793
+# doc/chapters.xml:763-775
 gap> L:=RealFormById("E",6,3);;                            
 gap> H:=CartanSubalgebra(L);;
 gap> K:=LieCentralizer(L,Subalgebra(L,Basis(H){[1,2,4]}));;
@@ -122,12 +122,12 @@ gap> M:=RealFormById("A",2,2);
 gap> IsomorphismOfRealSemisimpleLieAlgebras(DK,M);
 <Lie algebra isomorphism between Lie algebras of dimension 8 over SqrtField>
 
-# doc/manual.xml:808-812
+# doc/chapters.xml:790-794
 gap> L := RealFormById( [ ["A", 4, 2], ["D", 5, 2] ], SqrtField);;
 gap> NameRealForm( L );
 "su(1,4)+so(2,8)"
 
-# doc/manual.xml:909-923
+# doc/chapters.xml:891-905
 gap> L:= RealFormById( [["E", 6, 3],["A", 3, 2]] );;
 gap>  K:= LieCentralizer( L, Subalgebra( L, Basis( CartanSubalgebra(L) ){[1]} ) );
 <Lie algebra of dimension 51 over SqrtField>
@@ -142,7 +142,7 @@ Involution: ()
 Types of direct summands:
 [ [ "A", 3, 2 ], [ "A", 5, 3 ] ]
 
-# doc/manual.xml:932-944
+# doc/chapters.xml:914-926
 gap> L:= RealFormById( [["E", 6, 3],["A", 3, 2]] );;
 gap> K:= LieCentralizer( L, Subalgebra( L, Basis( CartanSubalgebra(L) ){[1]} ) );
 <Lie algebra of dimension 51 over SqrtField>
@@ -155,14 +155,14 @@ A5:  1---2---(3)---4---5
 A3:  6---(7)---8
 Involution:  (1,5)(2,4)(6,8)
 
-# doc/manual.xml:967-973
+# doc/chapters.xml:949-955
 gap> L:= RealFormById( "F", 4, 3 );;
 gap> no:= NilpotentOrbitsOfRealForm( L );;
 #I CoReLG: read database of real triples ... done
 gap> no[1];
 <nilpotent orbit in Lie algebra>
 
-# doc/manual.xml:983-997
+# doc/chapters.xml:965-979
 gap> L:= RealFormById( "F", 4, 2 );;
 gap> no:= NilpotentOrbitsOfRealForm( L );;
 gap> o:= no[10];
@@ -177,7 +177,7 @@ true
 gap> t[3]*t[1] = t[2];
 true
 
-# doc/manual.xml:1037-1055
+# doc/chapters.xml:1019-1037
 gap> L:= RealFormById("E",6,4,Cyclotomics);
 <Lie algebra of dimension 78 over Cyclotomics>
 gap> Hs:= CartanSubalgebrasOfRealForm( L );
@@ -196,7 +196,7 @@ gap> Size(RW);
 gap> ForAll( GeneratorsOfGroup(RW), g -> g in W );
 true
 
-# doc/manual.xml:1194-1201
+# doc/chapters.xml:1176-1183
 gap> L:= RealFormById( "E", 7, 4, Cyclotomics );;
 gap> R:= SpecialRootSystem(L);;
 gap> DisplayDynkinDiagram( R );
@@ -204,7 +204,7 @@ gap> DisplayDynkinDiagram( R );
              |
 E7:  1---3---4---5---6---7
 
-# doc/manual.xml:1211-1220
+# doc/chapters.xml:1193-1202
 gap> L:= RealFormById( "E", 6, 3, Cyclotomics );;
 gap> R:= SpecialRootSystem(L);;
 gap> DisplayDynkinDiagram( R );
@@ -214,7 +214,7 @@ E6:  1---3---4---5---6
 gap> HighestWeightOfConjugateModule( L, [1,0,0,0,0,0] );
 [ 0, 0, 0, 0, 0, 1 ]
 
-# doc/manual.xml:1231-1242
+# doc/chapters.xml:1213-1224
 gap> L:= RealFormById( "E", 7, 4, Cyclotomics );;
 gap> R:= SpecialRootSystem(L);;
 gap> DisplayDynkinDiagram( R );
@@ -226,7 +226,7 @@ gap> CartanIndex( L, [1,0,0,0,0,0,0] );
 gap> CartanIndex( L, [0,0,0,0,0,0,1] );
 -1
 
-# doc/manual.xml:1253-1285
+# doc/chapters.xml:1235-1267
 gap> L:= RealFormById( "A", 3, 2, Cyclotomics );;
 gap> R:= SpecialRootSystem(L);;
 gap> DisplayDynkinDiagram( R );
@@ -259,7 +259,7 @@ gap> V:= IrreducibleRealModule( L, [0,1,0] );
 <12-dimensional left-module over <Lie algebra of dimension 
 15 over Cyclotomics>>
 
-# doc/manual.xml:1297-1324
+# doc/chapters.xml:1279-1306
 gap> L:= RealFormById( "A", 3, 2, Cyclotomics );;
 gap> V1:= IrreducibleRealModule( L, [1,0,0] );
 <8-dimensional left-module over <Lie algebra of dimension 
