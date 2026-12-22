@@ -54,7 +54,7 @@ Persons := [
   IsAuthor := true,
   IsMaintainer := true,
   Email := "degraaf@science.unitn.it",
-  WWWHome := "https://www.science.unitn.it/~degraaf",
+  WWWHome := "https://degraaf.maths.unitn.it/",
     PostalAddress :=
     """Dipartimento di Matematica
     Via Sommarive 14
