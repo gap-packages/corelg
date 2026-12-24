@@ -289,7 +289,7 @@ If <A>f</A> is an element in <A>SqrtField</A>, then <A>CoefficientsOfSqrtFieldEl
 <Func Name="SqrtFieldEltByCoefficients" Arg="l"
       Comm="Sqroot"/>
 <Description>
-If <A>l</A> is a list <M>[[r_1,k_1],\ldots,[r_m,k_m]]</M> with Gaussian rationals <M>r_j</M> and rationals <M>k_j</M>, then <A>SqrtFieldEltByCoeffiients(l)</A> returns the element <M>\sum_{j=1}^m r_j\sqrt{k_j}</M> as an element of <A>SqrtField</A>. Note that here <M>k_1,\ldots,k_m</M> need not to be positive, squarefree, or pairwise distinct.
+If <A>l</A> is a list <M>[[r_1,k_1],\ldots,[r_m,k_m]]</M> with Gaussian rationals <M>r_j</M> and rationals <M>k_j</M>, then <A>SqrtFieldEltByCoeffiients(l)</A> returns the element <M>\sum_{j=1}^m r_j\sqrt{k_j}</M> as an element of <A>SqrtField</A>. Note that here <M>k_1,\ldots,k_m</M> need not be positive, squarefree, or pairwise distinct.
 <Example><![CDATA[
 gap> Sqroot(-(2*3*4)/(11*13)); Sqroot(245/15); Sqroot(16/9);
 2/143*E(4)*Sqroot(858)
@@ -335,7 +335,7 @@ gap> SqrtFieldEltByCyclotomic( 3*E(4)*Sqrt(11)-2/4*Sqrt(-13/7) );
 
 <Section> <Heading> Basic operations </Heading>
 
-All basic field operations are available. The inverse of an element <M>f</M> in <A>SqrtField</A> as follows: We first compute the minimal polynomial <M>p(X)</M> of <M>f</M> over <M>\mathbb{Q}(\imath)</M>, that is, a non-trivial linear combination <M>0=p(f)=a_0+a_1 f+\ldots a_{i-1}f^{i-1}+f^i</M>. Then <M>f^{-1}=-(a_1+a_2f+\ldots+a_{i-1}f^{i-2}+f^{i-1})/a_0</M>. Although the inverse of <M>f</M> can be computed with linear algebra methods only, the degree of the minimal polynomial of <M>f</M> can become rather large. For example, if <M>f=\sum_{j=1}^m r_i \sqrt{k_j}</M> for rational <M>r_i</M> and pairwise distinct positive squarefree integers <M>k_1,\ldots,k_m</M>, then <M>f</M> is a primitive element of the number field <M>\mathbb{Q}(\sqrt{k_1},\ldots,\sqrt{k_m})</M>, see for example  Lemma A.5 in <Cite Key="hdwdg12"/>. For larger degree, the progress of the computation of the inverse is printed via the InfoClass <A>InfoSqrtField</A>. We remark that the method <A>Random</A> simply returns a sum of a few terms <M>a\sqrt{b}</M> where <M>a,b</M> are random rationals constructed with <A>Random(Rationals)</A>.
+All basic field operations are available. The inverse of an element <M>f</M> in <A>SqrtField</A> is computed as follows: We first compute the minimal polynomial <M>p(X)</M> of <M>f</M> over <M>\mathbb{Q}(\imath)</M>, that is, a non-trivial linear combination <M>0=p(f)=a_0+a_1 f+\ldots a_{i-1}f^{i-1}+f^i</M>. Then <M>f^{-1}=-(a_1+a_2f+\ldots+a_{i-1}f^{i-2}+f^{i-1})/a_0</M>. Although the inverse of <M>f</M> can be computed with linear algebra methods only, the degree of the minimal polynomial of <M>f</M> can become rather large. For example, if <M>f=\sum_{j=1}^m r_i \sqrt{k_j}</M> for rational <M>r_i</M> and pairwise distinct positive squarefree integers <M>k_1,\ldots,k_m</M>, then <M>f</M> is a primitive element of the number field <M>\mathbb{Q}(\sqrt{k_1},\ldots,\sqrt{k_m})</M>, see for example  Lemma A.5 in <Cite Key="hdwdg12"/>. For larger degree, the progress of the computation of the inverse is printed via the InfoClass <A>InfoSqrtField</A>. We remark that the method <A>Random</A> simply returns a sum of a few terms <M>a\sqrt{b}</M> where <M>a,b</M> are random rationals constructed with <A>Random(Rationals)</A>.
 <Example><![CDATA[
 gap> a := Sqroot( 2 ) + 3 * Sqroot( 3/7 ); b := Sqroot( 21 ) - Sqroot( 2 );
 Sqroot(2) + 3/7*Sqroot(21)
@@ -359,7 +359,7 @@ gap> Random( SqrtField );
 E(4) + (-7/6+1/4*E(4))*Sqroot(2) + (-3/2*E(4))*Sqroot(3)
 ]]></Example>
 
-Most methods for list, matrices, and polynomials also work over <A>SqrtField</A>.
+Most methods for lists, matrices, and polynomials also work over <A>SqrtField</A>.
 <Example><![CDATA[
 gap> m:=[[Sqroot(2),Sqroot(3)],[Sqroot(2),Sqroot(5)],[1,0]]*One(SqrtField);
 [ [ Sqroot(2), Sqroot(3) ], [ Sqroot(2), Sqroot(5) ], [ 1, 0 ] ]
@@ -714,7 +714,7 @@ stored as a property.
 <Prop Name="IsRealFormOfInnerType" Arg="L"
       Comm="real forms"/>
 <Description>
-Returns <A>true</A> if and only if the real form <A>L</A> is a defined by an inner 
+Returns <A>true</A> if and only if the real form <A>L</A> is defined by an inner 
 involutive automorphism.
 </Description>
 </ManSection>
@@ -898,7 +898,7 @@ of a real semisimple Lie algebra. In both cases the relevant function computes a
 which, when printed, does not reveal much information. However, <A>Display</A> with as
 input such an object, displays the diagram. Here we use the convention that every node is
 represented by an integer; nodes that are painted black are represented by integers in
-brackets; and the involution (i.e., the arrows in the diagram) are represented by a permutation
+brackets; and the involution (i.e., the arrows in the diagram) is represented by a permutation
 of the nodes, printed on a line below the diagram.
 
 <ManSection>
@@ -1165,7 +1165,7 @@ representation <M>\rho^\sigma : \mathfrak{g} \to \mathfrak{gl}(V^\sigma)</M>.
 It can be shown that if an invariant real structure exists then <M>\lambda =
 \bar\lambda</M>. Now suppose that <M>\lambda=\bar\lambda</M>. If an invariant
 real structure exists then we say that <M>\lambda</M> has Cartan index 1.
-Otherwise we way that <M>\lambda</M> has Cartan index -1.
+Otherwise we say that <M>\lambda</M> has Cartan index -1.
 <P/>
 The complex representation <M>\rho</M> defines an irreducible real
 representation in three possible ways. The first occurs when
@@ -1185,7 +1185,7 @@ all irreducible representations of <M>\mathfrak{g}</M> are obtained this way.
 <Attr Name="SpecialRootSystem" Arg="L"/>
 <Description>
 Here <A>L</A> is a real semisimple Lie algebra. This function returns the
-root systemof <A>L</A> with respect to the <A>MaximallyCompactCartanSubalgebra( L )</A>.
+root system of <A>L</A> with respect to the <A>MaximallyCompactCartanSubalgebra( L )</A>.
 The canonical generators of this root system are invariant under the
 Cartan involution of <A>L</A> (apart from permutation and sign changes).
 <P/>
