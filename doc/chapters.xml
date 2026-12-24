@@ -1,21 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
-
-
-<!DOCTYPE Book SYSTEM "gapdoc.dtd"
-[<!ENTITY FpLieRing "<Package>corelg</Package>">] >
-
-
-
-
-<Book Name="CoReLG">
-
-<#Include SYSTEM "title.xml">
-
-<TableOfContents/>
-
-<Body>
-
-
 <Chapter> <Heading>Introduction</Heading>
 
 <Package>CoReLG</Package> (Computing with Real Lie Groups) is a &GAP; package for
@@ -1329,14 +1311,3 @@ gap> List( dV, HighestWeight );
 </Section>
 
 </Chapter>
-
-
-
-</Body>
-
-<Bibliography Databases="corelg" />
-
-<TheIndex/>
-
-
-</Book>

@@ -7,6 +7,13 @@ if fail = LoadPackage("AutoDoc", ">= 2019.04.10") then
     Error("AutoDoc 2019.04.10 or newer is required");
 fi;
 
-AutoDoc(rec( scaffold := rec( MainPage := false ),
-             extract_examples := true,
-             gapdoc := rec( main := "manual.xml" )));
+AutoDoc(rec(
+    scaffold := rec(
+        includes := [ "chapters.xml" ],
+        bib := "corelg",
+        entities := rec(
+            FpLieRing := "<Package>corelg</Package>",
+        ),
+    ),
+    extract_examples := true,
+));
